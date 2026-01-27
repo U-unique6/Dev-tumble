@@ -1,19 +1,21 @@
 const express = require('express');
 const app = express();
+const {adminAuth , userAuth} = require ('./middlewares/auth');
 
+app.use("/admin", adminAuth);
 
-// console.log('Hello, World!');
-app.get('/about', (req, res, next) => {
-    // console.log('This is the about page. 2');
-    // res.send('This is the about page.');
-    next();
-});
-app.get('/about', (req, res, next) => {
-    // console.log('This is the about page. 1');
-    res.send('Hello, World!');
-    // next();
+app.get('/user/login', (req, res) => {
+    res.send('Welcome to the Home Page');
 }); 
-
+app.get('/admin/getalldata', (req, res) => {
+    res.send('Welcome Admin get data');
+});
+app.get('/admin/secret', (req, res) => {
+    res.send('Admin Secret Data');
+});
+app.get('/user', userAuth, (req, res) => {
+    res.send('Welcome User');
+}); 
 
 
 
