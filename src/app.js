@@ -2,34 +2,27 @@ const express = require('express');
 const app = express();
 
 
-app.get('/', (req, res)=>{
-    res.send('Welcome to DevTinder API');
-}
-);
+// console.log('Hello, World!');
 
-app.post('/api/users', (req, res)=>{
-    // Logic to create a new user
-    res.send('User created');
-}
-);  
-app.delete('/api/users/:id', (req, res)=>{
-    // Logic to delete a user by ID
-    res.send(`User with ID ${req.params.id} deleted`);
-}
-);  
-app.put('/api/users/:id', (req, res)=>{
-    // Logic to update a user by ID
-    res.send(`User with ID ${req.params.id} updated`);
-}
-);  
-app.patch('/api/users/:id', (req, res)=>{ 
-    // Logic to partially update a user by ID
-    res.send(`User with ID ${req.params.id} partially updated`);
-}
-);  
+app.use("/user", [(req, res, next)=>{
+    console.log("This is the first middleware for /user route 1");
+    next();
+    // res.send("User Route");
 
+},[(req, res, next)=>{
+    console.log("This is the second middleware for /user route 2");
+    next();
+    // res.send("User Route 2");
+}, (req, res, next)=>{
+    console.log("This is the third middleware for /user route 3");
+    next();
+    // res.send("User Route 3");
+}], [(req, res, next)=>{
+    next();
+    console.log("This is the fourth middleware for /user route 4");
+    res.send("User Route 4" );
+}]]);
 
-
-app.listen(5000, ()=>{
-    console.log('Server is running on port 5000');
+app.listen(7777, ()=>{
+    console.log('Server is running on port 7777');
 });
