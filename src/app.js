@@ -1,21 +1,23 @@
 const express = require('express');
 const app = express();
-const {adminAuth , userAuth} = require ('./middlewares/auth');
 
-app.use("/admin", adminAuth);
+app.use("/", (err, req, res, next) => {
+    res.status(500).send({message: err.message});
+});
+app.get('/getAllUser', (req, res) => {
+    try{
 
-app.get('/user/login', (req, res) => {
-    res.send('Welcome to the Home Page');
-}); 
-app.get('/admin/getalldata', (req, res) => {
-    res.send('Welcome Admin get data');
+        throw new Error('Database connection failed');
+    } catch(err)
+    {
+        res.status(500).send("something went wrong");
+    }
+}
+);
+
+app.use("/", (err, req, res, next) => {
+    res.status(500).send({message: err.message});
 });
-app.get('/admin/secret', (req, res) => {
-    res.send('Admin Secret Data');
-});
-app.get('/user', userAuth, (req, res) => {
-    res.send('Welcome User');
-}); 
 
 
 
